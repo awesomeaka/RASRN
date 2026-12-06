@@ -1,0 +1,21 @@
+# RASRN environment record
+# OS: Ubuntu 22.04.3 LTS
+# Kernel: Linux 6.8.0-45-generic x86_64
+# Python: 3.9.25
+# PyTorch CUDA runtime: 11.8
+# CPU: 13th Gen Intel(R) Core(TM) i9-13900K
+# System memory: 125 GiB
+#
+# GPU / NVIDIA driver:
+# NVIDIA GeForce RTX 4090; driver-supported CUDA version: 12.4
+#
+# Install:
+#   python -m pip install -r requirement.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+torch==2.7.1+cu118
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.6.1
+tqdm==4.67.1
