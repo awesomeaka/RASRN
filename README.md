@@ -112,8 +112,8 @@ PY
 The CLIP feature files are provided separately due to their large size. Download the archive from the following Baidu Netdisk link:
 
 - **File:** `clip.zip`
-- **Download link:** https://pan.baidu.com/s/1BH7nDt2mGYlYEScRuFc8Aw
-- **Extraction code:** `gaev`
+- **Download link:** https://pan.baidu.com/s/1ksf1o_a0rMizyoXtC-PJrg?pwd=yb6k
+- **Extraction code:** `yb6k`
 
 After downloading, extract `clip.zip`. The archive directly contains three dataset directories: `mirflickr`, `coco`, and `nuswide`.
 
