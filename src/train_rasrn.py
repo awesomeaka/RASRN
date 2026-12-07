@@ -700,9 +700,10 @@ def feature_representation_refinement(net, txt_net, W_momentum, data_loader, con
     """Select high-confidence samples for evidential feature refinement.
 
     For sample i, image and text cosine distances to every class prototype are
-    averaged over its observed candidate labels. A one-dimensional two-component
-    GMM fits these sample-level mean distances. Samples assigned to the lower-mean
-    component are used to compute the evidential auxiliary loss.
+    averaged over its observed candidate labels. These mean distances are
+    standardized before fitting a one-dimensional two-component GMM. Samples
+    assigned to the component whose standardized mean has the smallest absolute
+    value are used to compute the evidential auxiliary loss.
     """
     net.eval()
     txt_net.eval()
@@ -728,11 +729,12 @@ def feature_representation_refinement(net, txt_net, W_momentum, data_loader, con
             if no_positive.any():
                 batch_distance_scores[no_positive] = label_distance[no_positive].mean(dim=1)
             all_distance_scores[ind] = batch_distance_scores.cpu()
-    # Fit a one-dimensional GMM and retain its high-confidence component.
+    # Standardize sample distances and fit the sample-level GMM.
     distance_normalized = (all_distance_scores - all_distance_scores.mean()) / (all_distance_scores.std() + 1e-8)
     suspicion_features = distance_normalized.view(-1, 1).numpy()
     gmm = GaussianMixture(n_components=2, max_iter=100, tol=1e-2, reg_covar=1e-4)
     gmm.fit(suspicion_features)
+    # In one dimension, the L2 norm is |mean|; select the mean closest to zero.
     clean_cluster_idx = np.argmin(np.linalg.norm(gmm.means_, axis=1))
     high_confidence = gmm.predict(suspicion_features) == clean_cluster_idx
     
